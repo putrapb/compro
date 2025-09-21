@@ -53,7 +53,7 @@ class ContactController extends Controller
         $rescode = 200;
         $id = $request->input('id');
         try {
-            $contact = contact::find($id);
+            $contact = Contact::find($id);
             $res = [];
             if ($contact) {
                 $contact->update(['deleted_by'=>$id]);

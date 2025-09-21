@@ -1,19 +1,24 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\editor\AuthController;
-use App\Http\Controllers\editor\ContactController;
-use App\Http\Controllers\editor\HomeController;
-use App\Http\Controllers\editor\MasterHeadController;
-use App\Http\Controllers\editor\UserController;
 use App\Models\MasterHead;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PublicController;
+use App\Http\Controllers\editor\AuthController;
+use App\Http\Controllers\editor\HomeController;
+use App\Http\Controllers\editor\UserController;
+use App\Http\Controllers\editor\ContactController;
+use App\Http\Controllers\editor\MasterHeadController;
 
-Route::get('/', function () {
-    if (Auth::check()) {
-        return redirect()->route('editor.home');
-    }
-    return redirect()->route('login');
+// Route::get('/', function () {
+//     if (Auth::check()) {
+//         return redirect()->route('editor.home');
+//     }
+//     return redirect()->route('login');
+// });
+
+Route::controller(PublicController::class)->group(function () {
+    Route::get('/', 'index');
 });
 
 Route::controller(AuthController::class)->middleware('guest')->group(function () {
