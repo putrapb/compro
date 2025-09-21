@@ -25,6 +25,24 @@
             <span>User</span>
         </a>
     </li>
+    
+    <!-- Divider -->
+    <hr class="sidebar-divider my-0">
+        <li class="nav-item {{ Request::is('editor/master-head') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('editor.master-head') }}">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Master Head</span>
+        </a>
+    </li>
+
+    <!-- Divider -->
+    <hr class="sidebar-divider my-0">
+        <li class="nav-item {{ Request::is('editor/contact') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('editor.contact') }}">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Contact</span>
+        </a>
+    </li>
 
     <!-- Divider -->
     <hr class="sidebar-divider d-none d-md-block">
