@@ -1,0 +1,54 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\editor\AuthController;
+use App\Http\Controllers\editor\ContactController;
+use App\Http\Controllers\editor\HomeController;
+use App\Http\Controllers\editor\MasterHeadController;
+use App\Http\Controllers\editor\UserController;
+use App\Models\MasterHead;
+
+Route::get('/', function () {
+    if (Auth::check()) {
+        return redirect()->route('editor.home');
+    }
+    return redirect()->route('login');
+});
+
+Route::controller(AuthController::class)->middleware('guest')->group(function () {
+    Route::get('login', 'index')->name('login');
+    Route::post('login/auth', 'authenticate')->name('login.auth');
+});
+
+Route::prefix('editor')->middleware('auth')->group(function () {
+    Route::controller(AuthController::class)->group(function () {
+        Route::post('logout', 'logout')->name('logout');
+    });
+
+    Route::controller(HomeController::class)->group(function () {
+        Route::get('/', 'index')->name('editor.home');
+    });
+
+    Route::controller(UserController::class)->group(function () {
+        Route::get('/users', 'index')->name('editor.users');
+        Route::get('/users/data', 'getData')->name('editor.users.data');
+        Route::post('/users/store', 'storeData')->name('editor.users.store');
+        Route::post('/users/detail', 'detail')->name('editor.users.detail');
+        Route::post('/users/update', 'updateData')->name('editor.users.update');
+        Route::delete('/users/delete', 'deleteData')->name('editor.users.delete');
+    });
+        Route::controller(MasterHeadController::class)->group(function () {
+        Route::get('/master-head', 'index')->name('editor.master-head');
+        Route::get('/master-head/data', 'getData')->name('editor.master-head.data');
+        Route::post('/master-head/store', 'storeData')->name('editor.master-head.store');
+        Route::post('/master-head/detail', 'detail')->name('editor.master-head.detail');
+        Route::post('/master-head/update', 'updateData')->name('editor.master-head.update');
+        Route::delete('/master-head/delete', 'deleteData')->name('editor.master-head.delete');
+    });
+        Route::controller(ContactController::class)->group(function () {
+        Route::get('/contact', 'index')->name('editor.contact');
+        Route::get('/contact/data', 'getData')->name('editor.contact.data');
+        Route::delete('/contact/delete', 'deleteData')->name('editor.contact.delete');
+    });
+});
