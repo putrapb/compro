@@ -237,7 +237,7 @@
             let idData = data.id;
             $.ajax({
                 url:"{{ URL::route('editor.master-head.detail') }}",
-                type: "GET",
+                type: "POST",
                 data: {
                     "_token": "{{ csrf_token() }}",
                     'id': idData

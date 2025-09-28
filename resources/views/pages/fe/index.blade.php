@@ -1,10 +1,10 @@
 @extends('layouts.fe')
 @section('content')
-   <!-- Masthead-->
- <header class="masthead">
+            <!-- Masthead-->
+        <header class="masthead">
             <div class="container">
-                <div class="masthead-subheading">Welcome To Our Studio!</div>
-                <div class="masthead-heading text-uppercase">It's Nice To Meet You</div>
+                <div class="masthead-subheading" id="masthead-title">Welcome To Our Studio!</div>
+                <div class="masthead-heading text-uppercase" id="masthead-subtitle">It's Nice To Meet You</div>
                 <a class="btn btn-primary btn-xl text-uppercase" href="#services">Tell Me More</a>
             </div>
         </header>
@@ -232,6 +232,13 @@
                     <h2 class="section-heading text-uppercase">Contact Us</h2>
                     <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet consectetur.</h3>
                 </div>
+                <!-- * * * * * * * * * * * * * * *-->
+                <!-- * * SB Forms Contact Form * *-->
+                <!-- * * * * * * * * * * * * * * *-->
+                <!-- This form is pre-integrated with SB Forms.-->
+                <!-- To make this form functional, sign up at-->
+                <!-- https://startbootstrap.com/solution/contact-forms-->
+                <!-- to get an API token!-->
                 <form id="contactForm" data-sb-form-api-token="API_TOKEN">
                     <div class="row align-items-stretch mb-5">
                         <div class="col-md-6">
@@ -269,7 +276,7 @@
                             <div class="fw-bolder">Form submission successful!</div>
                             To activate this form, sign up at
                             <br />
-                            <a href="https://startbootstrap.com/solution/contact-forms"></a>
+                            <a href="https://startbootstrap.com/solution/contact-forms">https://startbootstrap.com/solution/contact-forms</a>
                         </div>
                     </div>
                     <!-- Submit error message-->
@@ -284,24 +291,23 @@
         </section>
 @endsection
 
-@section('script')
+@section('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const navbar = document.getElementById('mainNav');
-
-    function updateNavbar() {
-        if (window.scrollY > 50) {
-            navbar.classList.add('navbar-scrolled');
-        } else {
-            navbar.classList.remove('navbar-scrolled');
-        }
-    }
-
-    // cek saat pertama kali load
-    updateNavbar();
-
-    // update pas user scroll
-    window.addEventListener('scroll', updateNavbar);
-});
+    $(document).ready(function(e) {
+        $.ajax({
+            url: "{{ route('public.data') }}",
+            method: 'GET',
+            success: function(response) {
+                let masterhead = response.masterHead; // perbaiki key
+                if (masterhead) {
+                    $('#masthead-title').empty().text(masterhead.title);      // perbaiki ambil title
+                    $('#masthead-subtitle').empty().text(masterhead.subtitle); // perbaiki ambil subtitle
+                    $('.masthead').css({
+                        'background-image': `url("/storage/${masterhead.image}")`
+                    });
+                }
+            }
+        });
+    });
 </script>
 @endsection

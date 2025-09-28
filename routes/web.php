@@ -18,7 +18,8 @@ use App\Http\Controllers\editor\MasterHeadController;
 // });
 
 Route::controller(PublicController::class)->group(function () {
-    Route::get('/', 'index');
+    Route::get('/', 'index')->name('public');
+    Route::get('data', 'getData')->name('public.data');
 });
 
 Route::controller(AuthController::class)->middleware('guest')->group(function () {

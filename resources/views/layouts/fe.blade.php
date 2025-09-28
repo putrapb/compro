@@ -5,15 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>PT Konco Moro Kreasi</title>
+        <title>PT Konco Moro Kreasi - General Kontraktor</title>
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="{{ asset('template_admin/img/LogoPT2.png') }}" />
+        <link rel="icon" type="image/x-icon" href="{{ asset('template_admin/img/LogoPT.png') }}" />
         @include('includes.fe.style')
     </head>
     <body id="page-top">
         @include('includes.fe.navbar')
         @yield('content')
-       
+        <!-- Footer-->
         @include('includes.fe.footer')
         <!-- Portfolio Modals-->
         <!-- Portfolio item 1 modal popup-->
