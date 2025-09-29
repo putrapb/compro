@@ -11,6 +11,10 @@
         @include('includes.fe.style')
     </head>
     <body id="page-top">
+        <div class="loader-overlay">
+            <div class="loader"></div>
+        </div>
+        <!-- Footer-->
         @include('includes.fe.navbar')
         @yield('content')
         <!-- Footer-->

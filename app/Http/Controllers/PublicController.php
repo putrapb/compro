@@ -16,8 +16,10 @@ class PublicController extends Controller
     public function getData(Request $request)
     {
         $masterHead = MasterHead::select('title','subtitle','image')->latest()->first();
+        $services = Service::select('title','description','image')->get();
         $data = [
             'masterHead' => $masterHead,
+            'services' => $services
         ];
         return response()->json($data);
     }

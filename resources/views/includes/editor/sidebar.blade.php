@@ -17,7 +17,7 @@
         </a>
     </li>
     
-    <!-- Divider -->
+    <!-- Divider Users-->
     <hr class="sidebar-divider my-0">
         <li class="nav-item {{ Request::is('editor/users') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('editor.users') }}">
@@ -26,12 +26,21 @@
         </a>
     </li>
     
-    <!-- Divider -->
+    <!-- Divider Masterhead-->
     <hr class="sidebar-divider my-0">
         <li class="nav-item {{ Request::is('editor/master-head') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('editor.master-head') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Master Head</span>
+        </a>
+    </li>
+
+    <!-- Divider Masterhead-->
+    <hr class="sidebar-divider my-0">
+        <li class="nav-item {{ Request::is('editor/service') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('editor.service') }}">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Services</span>
         </a>
     </li>
 

@@ -9,6 +9,7 @@ use App\Http\Controllers\editor\HomeController;
 use App\Http\Controllers\editor\UserController;
 use App\Http\Controllers\editor\ContactController;
 use App\Http\Controllers\editor\MasterHeadController;
+use App\Http\Controllers\editor\ServiceController;
 
 // Route::get('/', function () {
 //     if (Auth::check()) {
@@ -51,6 +52,14 @@ Route::prefix('editor')->middleware('auth')->group(function () {
         Route::post('/master-head/detail', 'detail')->name('editor.master-head.detail');
         Route::post('/master-head/update', 'updateData')->name('editor.master-head.update');
         Route::delete('/master-head/delete', 'deleteData')->name('editor.master-head.delete');
+    });
+        Route::controller(ServiceController::class)->group(function () {
+        Route::get('/service', 'index')->name('editor.service');
+        Route::get('/service/data', 'getData')->name('editor.service.data');
+        Route::post('/service/store', 'storeData')->name('editor.service.store');
+        Route::post('/service/detail', 'detail')->name('editor.service.detail');
+        Route::post('/service/update', 'updateData')->name('editor.service.update');
+        Route::delete('/service/delete', 'deleteData')->name('editor.service.delete');
     });
         Route::controller(ContactController::class)->group(function () {
         Route::get('/contact', 'index')->name('editor.contact');

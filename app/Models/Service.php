@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Service extends Model
 {
-    protected $table = 'services'; // Pastikan nama tabel sesuai
+    use HasFactory, SoftDeletes;
+    protected $table = 'services';
     protected $guarded = ['id'];
 }

@@ -297,15 +297,21 @@
         $.ajax({
             url: "{{ route('public.data') }}",
             method: 'GET',
+            beforeSend: function() {
+                $('.loader-overlay').css('display', 'flex');
+            },
             success: function(response) {
-                let masterhead = response.masterHead; // perbaiki key
+                let masterhead = response.masterHead;
                 if (masterhead) {
-                    $('#masthead-title').empty().text(masterhead.title);      // perbaiki ambil title
-                    $('#masthead-subtitle').empty().text(masterhead.subtitle); // perbaiki ambil subtitle
+                    $('#masthead-title').empty().text(masterhead.title);
+                    $('#masthead-subtitle').empty().text(masterhead.subtitle);
                     $('.masthead').css({
                         'background-image': `url("/storage/${masterhead.image}")`
                     });
                 }
+            },
+            complete: function() {
+                $('.loader-overlay').css('display', 'none');
             }
         });
     });
