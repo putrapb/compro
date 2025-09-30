@@ -6,3 +6,4 @@
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="{{ asset('template_fe/css/styles.css') }}" rel="stylesheet" />
         <link href="{{ asset('template_fe/css/loader.css') }}" rel="stylesheet" />
+        

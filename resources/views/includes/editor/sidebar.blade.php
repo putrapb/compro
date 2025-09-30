@@ -44,7 +44,7 @@
         </a>
     </li>
 
-    <!-- Divider -->
+    <!-- Divider Contact -->
     <hr class="sidebar-divider my-0">
         <li class="nav-item {{ Request::is('editor/contact') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('editor.contact') }}">

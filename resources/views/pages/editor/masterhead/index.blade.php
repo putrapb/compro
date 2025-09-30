@@ -55,7 +55,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-grop row">
+                    <div class="form-group row">
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="">Title</label>
@@ -95,7 +95,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-grop row">
+                    <div class="form-group row">
                         <div class="col-sm-6">
                             <div class="form-group">
                                 <label for="">Title</label>

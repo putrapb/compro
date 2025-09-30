@@ -1,6 +1,6 @@
 @extends('layouts.editor')
 @section('title')
-    MasterHead
+    Services
 @endsection
 
 @section('content')

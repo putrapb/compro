@@ -24,28 +24,36 @@ class MasterHeadController extends Controller
     public function getData(Request $request): JsonResponse
     {
         $rescode = 200;
-        $cari = $request->input('search', '');
-        $start = $request->input('start', 0);
-        $limit = $request->input('limit', 10);
+        $draw = intval($request->input('draw'));
+        $search = $request->input('search.value', '');
+        $start = intval($request->input('start', 0));
+        $length = intval($request->input('length', 10));
         try {
-            $query = MasterHead::where('title', 'LIKE', '%'.$cari.'%');
-            $masterhead = $query->offset($start)
-                ->limit($limit)
-                ->get();
+            $query = MasterHead::query();
+            if ($search) {
+                $query->where(function($q) use ($search) {
+                    $q->where('title', 'ILIKE', "%$search%")
+                    ->orWhere('subtitle', 'ILIKE', "%$search%");
+                });
+            }
             $masterhead_total = $query->count();
-            $data['draw'] = intval($request->input('draw'));
-            $data['recordsTotal'] = $masterhead_total;
-            $data['recordsFiltered'] = $masterhead_total;
-            $data['data'] = $masterhead;
+            $masterhead = $query->orderBy('created_at', 'desc')
+                ->skip($start)
+                ->take($length)
+                ->get();
+            $data = [
+                'draw' => $draw,
+                'recordsTotal' => $masterhead_total,
+                'recordsFiltered' => $masterhead_total,
+                'data' => $masterhead,
+            ];
         } catch (QueryException $e) {
-            $data['error'] = 'Ops terjadi kesalahan saat mengambil data ';
+            $data = ['error' => 'Ops terjadi kesalahan saat mengambil data'];
             Log::error('QueryException: '.$e);
-            //throw $th;
         } catch (Exception $e) {
-            $data['error'] = 'Ops terjadi kesalahan pada server';
+            $data = ['error' => 'Ops terjadi kesalahan pada server'];
             Log::error('Exception: '.$e);
         }
-
         return response()->json($data, $rescode);
     }
 
@@ -56,31 +64,29 @@ class MasterHeadController extends Controller
         $user = Auth::user()->id;
         try {
             $rules = [
-                'title' => 'required|string|max:255|unique:master_head,title',
+                'title' => 'required|string|max:255|unique:master_heads,title',
                 'subtitle' => 'required|string|max:255',
                 'file' => 'required|image|mimes:jpeg,png,jpg|max:2048',
             ];
-            $massages = [
+            $messages = [
                 'title.unique' => 'title sudah digunakan',
                 'required' => ':attribute wajib diisi',
                 'string' => ':attribute harus bertipe string',
                 'max' => ':attribute tidak boleh lebih dari 2MB',
                 'file.image' => ':attribute tipe file harus :image',
                 'file.mimes' => ':attribute tipe gambar hanya boleh :mimes',
-                
             ];
             $data = $request->all();
-            $validator = Validator::make($data, $rules, $massages);
+            $validator = Validator::make($data, $rules, $messages);
             if ($validator->fails()) {
                 $v_error = $validator->errors()->all();
-                // Jika validasi gagal, kembalikan pesan kesalahan
                 $res = ['success' => 0, 'messages' => implode(',', $v_error)];
             } else {
                 $validData = $validator->validate();
                 $img = $validData['file'];
                 $file_name = Str::uuid().'.'.$img->getClientOriginalExtension();
                 $path = $img->storeAs('img', $file_name, 'public');
-                $validData['created_by']=$user;
+                $validData['created_by'] = $user;
                 $validData['image'] = $path;
                 $in = MasterHead::create($validData);
                 $res = ['success' => 1, 'messages' => 'Success Tambah Data'];
@@ -92,7 +98,6 @@ class MasterHeadController extends Controller
             $res = ['success' => 0, 'messages' => 'Ops terjadi kesalahan pada server'];
             Log::error('Exception: '.$e);
         }
-
         return response()->json($res, $rescode);
     }
 

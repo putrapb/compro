@@ -7,3 +7,5 @@
     <link href="{{ asset('template_admin/css/sb-admin-2.min.css')}}" rel="stylesheet">
     <!-- Custom styles for this page -->
     <link href="{{ asset('template_admin/vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
+     <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="{{ asset('template_admin/img/admin.png') }}" />

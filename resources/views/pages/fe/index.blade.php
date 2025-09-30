@@ -13,9 +13,8 @@
             <div class="container">
                 <div class="text-center">
                     <h2 class="section-heading text-uppercase">Services</h2>
-                    <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet consectetur.</h3>
-                </div>
-                <div class="row text-center">
+                    <h3 class="section-subheading text-muted">We provide a wide range of professional construction solutions designed to meet the unique needs of our clients. From new building projects to renovations and project management, our services are delivered with a commitment to quality, safety, and reliability.</div>
+                <div id="services_content" class="row text-center">
                     <div class="col-md-4">
                         <span class="fa-stack fa-4x">
                             <i class="fas fa-circle fa-stack-2x text-primary"></i>
@@ -302,6 +301,7 @@
             },
             success: function(response) {
                 let masterhead = response.masterHead;
+                let services = response.services;
                 if (masterhead) {
                     $('#masthead-title').empty().text(masterhead.title);
                     $('#masthead-subtitle').empty().text(masterhead.subtitle);
@@ -309,7 +309,20 @@
                         'background-image': `url("/storage/${masterhead.image}")`
                     });
                 }
-            },
+                if (services && services.length > 0) {
+                    $('#services_content').empty();
+                    services.forEach(function(service) {
+                        let serviceItem =`
+                            <div class="col-md-4">
+                                <img src="/storage/${service.image}" alt="${service.title}" class="rounded" height="130px">
+                                <h3 class="my-3">${service.title}</h3>
+                                <p class="text-muted">${service.description}</p>
+                            </div>
+                        `;
+                        $('#services_content').append(serviceItem);
+                    });
+                }
+            }, // <-- pastikan ini ada!
             complete: function() {
                 $('.loader-overlay').css('display', 'none');
             }
